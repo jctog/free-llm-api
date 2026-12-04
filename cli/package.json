@@ -1,16 +1,16 @@
 {
-  "name": "freellmapi",
+  "name": "libreroute",
   "version": "0.8.2",
-  "description": "Set up coding agents to use a FreeLLMAPI gateway",
+  "description": "Set up coding agents to use a LibreRoute gateway",
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/tashfeenahmed/freellmapi.git",
+    "url": "git+https://github.com/jctog/free-llm-api.git",
     "directory": "cli"
   },
-  "homepage": "https://github.com/tashfeenahmed/freellmapi/tree/main/cli#readme",
+  "homepage": "https://github.com/jctog/free-llm-api/tree/main/cli#readme",
   "bugs": {
-    "url": "https://github.com/tashfeenahmed/freellmapi/issues"
+    "url": "https://github.com/jctog/free-llm-api/issues"
   },
   "keywords": [
     "freellmapi",
@@ -25,7 +25,7 @@
   ],
   "type": "module",
   "bin": {
-    "freellmapi": "dist/index.js"
+    "libreroute": "dist/index.js"
   },
   "exports": {
     ".": "./dist/index.js",

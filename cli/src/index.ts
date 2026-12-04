@@ -118,7 +118,7 @@ async function promptForKey(provider = false): Promise<string> {
   }
   // Imported lazily, not statically: `node:readline/promises` only exists on
   // Node >=17.4, and a static import of it crashes the whole CLI at load time
-  // on older runtimes (#1283) - `npx freellmapi --help` died with
+  // on older runtimes (#1283) - `npx libreroute --help` died with
   // ERR_UNKNOWN_BUILTIN_MODULE before main() or the engines check could say
   // anything useful. Deferring it means only the interactive key prompt needs
   // a modern Node; every other command degrades to the readable error below.
@@ -140,7 +140,7 @@ async function promptForKey(provider = false): Promise<string> {
   rl.on('SIGINT', cancel);
   rl.on('close', cancel);
   try {
-    const answer = rl.question(provider ? 'Provider API key: ' : 'FreeLLMAPI unified API key: ', {
+    const answer = rl.question(provider ? 'Provider API key: ' : 'LibreRoute unified API key: ', {
       signal: controller.signal,
     });
     muted = true;
@@ -173,7 +173,7 @@ async function catalog(url: string, apiKey: string, availableOnly = true): Promi
       : undefined;
     const reason = cause ?? (error instanceof Error ? error.message : String(error));
     throw new Error(
-      `Could not reach the FreeLLMAPI gateway at ${rootUrl(url)} (${reason}). `
+      `Could not reach the LibreRoute gateway at ${rootUrl(url)} (${reason}). `
       + 'Check that the server is running, or point the CLI at it with --url or FREELLMAPI_URL.',
     );
   }
@@ -262,10 +262,10 @@ export function resolvePinnedModel(
 
 function help(): string {
   return [
-    'FreeLLMAPI coding-agent setup and provider key management',
+    'LibreRoute coding-agent setup and provider key management',
     '',
     'Usage:',
-    '  freellmapi <command> [--url URL] [--api-key KEY] [--profile NAME] [--model ID] [--dry-run]',
+    '  libreroute <command> [--url URL] [--api-key KEY] [--profile NAME] [--model ID] [--dry-run]',
     '',
     'Commands:',
     ...tools.map(tool => `  ${tool.command.padEnd(17)} ${tool.name}`),
@@ -373,7 +373,7 @@ export function claudeLaunchEnv(
     if (!fs.existsSync(directory)) {
       throw new Error(
         `Claude profile '${options.profile}' has no configuration directory at ${directory}. `
-        + `Create it with: freellmapi setup-claude --profile ${options.profile}`,
+        + `Create it with: libreroute setup-claude --profile ${options.profile}`,
       );
     }
     env.CLAUDE_CONFIG_DIR = directory;
@@ -419,7 +419,7 @@ export function codexArgs(url: string, selected: string): string[] {
   return [
     '-c', 'model_provider="freellmapi"',
     '-c', `model=${JSON.stringify(selected)}`,
-    '-c', 'model_providers.freellmapi.name="FreeLLMAPI"',
+    '-c', 'model_providers.freellmapi.name="LibreRoute"',
     '-c', `model_providers.freellmapi.base_url=${JSON.stringify(`${rootUrl(url)}/v1`)}`,
     '-c', 'model_providers.freellmapi.wire_api="responses"',
     '-c', 'model_providers.freellmapi.env_key="FREELLMAPI_API_KEY"',

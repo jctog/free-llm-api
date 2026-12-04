@@ -25,3 +25,10 @@ update-hermes.sh
 
 # Monetization planning - private, never committed
 monetization/
+
+# LibreRoute catalog: the signing key and admin secrets must never be committed.
+catalog/keys/catalog-private.pem
+catalog/.env.local
+catalog/dist/
+catalog/dist/.catalog.*.staging.json
+catalog/worker/.wrangler/

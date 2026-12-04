@@ -5,13 +5,13 @@
 ## Usage
 
 ```bash
-npx freellmapi setup-claude        # wire Claude Code
-npx freellmapi setup-codex         # wire Codex CLI
-npx freellmapi setup-dsh           # wire DeepSeek Harness
-npx freellmapi setup-mimo          # wire MiMo Code
-npx freellmapi setup-atomcode      # wire AtomCode
-npx freellmapi --dry-run setup-claude  # preview without writing
-npx freellmapi setup-claude --model gpt-4o  # pin a model
+npx libreroute setup-claude        # wire Claude Code
+npx libreroute setup-codex         # wire Codex CLI
+npx libreroute setup-dsh           # wire DeepSeek Harness
+npx libreroute setup-mimo          # wire MiMo Code
+npx libreroute setup-atomcode      # wire AtomCode
+npx libreroute --dry-run setup-claude  # preview without writing
+npx libreroute setup-claude --model gpt-4o  # pin a model
 ```
 
 Every generator (`cli/src/tools.ts:52-622`) fetches the live catalog, resolves `--model` against the unfiltered catalog (`c942352`), backs up existing config with a timestamped copy, merges without clobbering unrelated keys, and writes with `0600`.
@@ -40,8 +40,8 @@ Every generator (`cli/src/tools.ts:52-622`) fetches the live catalog, resolves `
 ## Zero-persistence launchers
 
 ```bash
-npx freellmapi launch            # injects FREELLMAPI_API_KEY + model into `claude`
-npx freellmapi launch-codex      # injects into `codex --profile NAME`
+npx libreroute launch            # injects FREELLMAPI_API_KEY + model into `claude`
+npx libreroute launch-codex      # injects into `codex --profile NAME`
 ```
 
 These do not write config files; they spawn the child process with `FREELLMAPI_API_KEY`/`FREELLMAPI_MODEL` in env only. Useful for ephemeral or shared machines.
@@ -49,7 +49,7 @@ These do not write config files; they spawn the child process with `FREELLMAPI_A
 ## `freellmapi doctor`
 
 ```bash
-npx freellmapi doctor
+npx libreroute doctor
 ```
 
 Proves a client's requests reach this gateway (checks routed `Authorization` header, catalog, live probe).

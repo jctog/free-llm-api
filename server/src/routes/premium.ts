@@ -6,12 +6,16 @@ import {
   SETTING_LICENSE_STATUS,
   catalogBaseUrl,
   catalogFetch,
+  catalogServiceConfigured,
   getCachedLicenseStatus,
   getSyncState,
   refreshLicenseStatus,
   syncCatalog,
   validateLicenseKey,
 } from '../services/catalog-sync.js';
+
+/** LibreRoute sales site (pricing, key recovery). Set once it is online. */
+export const PREMIUM_SITE_URL_DEFAULT = '';
 
 export const premiumRouter = Router();
 
@@ -27,8 +31,10 @@ function statusPayload() {
     maskedKey: key ? maskKey(key) : null,
     license: getCachedLicenseStatus(),
     catalog: getSyncState(),
-    // Where "Go Premium" / "recover key" links point. Overridable for forks.
-    siteUrl: (process.env.PREMIUM_SITE_URL ?? 'https://freellmapi.co').replace(/\/$/, ''),
+    // Where "Go Premium" / "recover key" links point (the LibreRoute sales
+    // site). Empty until it exists; the page then hides those links.
+    siteUrl: (process.env.PREMIUM_SITE_URL ?? PREMIUM_SITE_URL_DEFAULT).replace(/\/$/, ''),
+    catalogConfigured: catalogServiceConfigured(),
   };
 }
 

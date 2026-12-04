@@ -1,0 +1,18 @@
+// Cloudflare Worker for the LibreRoute catalog & licenses.
+// Deploy: see catalog/README.md (wrangler login, kv namespace create, secret put, deploy).
+{
+  "name": "libreroute-catalog",
+  "main": "src/index.mjs",
+  "compatibility_date": "2026-11-01",
+  "kv_namespaces": [
+    // Replace with the id printed by: npx wrangler kv namespace create CATALOG
+    { "binding": "CATALOG", "id": "REPLACE_WITH_KV_NAMESPACE_ID" }
+  ],
+  "vars": {
+    // Must match PINNED_CATALOG_PUBKEY in server/src/services/catalog-sync.ts
+    "CATALOG_PUBKEY": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAluBYIhmG6pPsNYN7ZRR0TIN8kRC32I2ZunuPerlmFgs=\n-----END PUBLIC KEY-----\n",
+    // Where buyers manage their subscription (payment provider portal). Optional.
+    "MANAGE_URL": ""
+  }
+  // ADMIN_TOKEN is a secret: npx wrangler secret put ADMIN_TOKEN
+}

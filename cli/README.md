@@ -1,14 +1,14 @@
 # freellmapi
 
-Point your coding agent at a [FreeLLMAPI](https://github.com/tashfeenahmed/freellmapi)
+Point your coding agent at a [LibreRoute](https://github.com/jctog/free-llm-api)
 gateway in one command. The generators read the models your server is actually
 serving and write the config file each tool expects.
 
 ```bash
-npx freellmapi setup-claude --url http://localhost:3001 --api-key <your-key>
+npx libreroute setup-claude --url http://localhost:3001 --api-key <your-key>
 ```
 
-No install step, no account. The unified API key comes from your FreeLLMAPI
+No install step, no account. The unified API key comes from your LibreRoute
 dashboard (or the tray popover in the desktop app).
 
 ## Commands
@@ -66,12 +66,12 @@ The CLI does not log in or persist the dashboard token.
 export FREELLMAPI_URL=http://localhost:3001
 export FREELLMAPI_DASHBOARD_TOKEN='<dashboard-session-token>'
 
-npx freellmapi keys add groq                 # hidden provider-key prompt
-npx freellmapi keys add groq --key '<key>'   # non-interactive alternative
-npx freellmapi keys list
-npx freellmapi keys test groq                # check every stored Groq key
-npx freellmapi keys test groq --id 7         # check one key
-npx freellmapi keys remove groq --id 7
+npx libreroute keys add groq                 # hidden provider-key prompt
+npx libreroute keys add groq --key '<key>'   # non-interactive alternative
+npx libreroute keys list
+npx libreroute keys test groq                # check every stored Groq key
+npx libreroute keys test groq --id 7         # check one key
+npx libreroute keys remove groq --id 7
 ```
 
 `keys list` prints each key's ID, platform, enabled chat model count,
@@ -106,12 +106,12 @@ them into the child process environment for that run only.
 
 ## Requirements
 
-Node.js >= 20.18. A running FreeLLMAPI gateway
-([install guide](https://github.com/tashfeenahmed/freellmapi/blob/main/docs/en/install/01-install.md)).
+Node.js >= 20.18. A running LibreRoute gateway
+([install guide](https://github.com/jctog/free-llm-api/blob/main/docs/en/install/01-install.md)).
 
 ## Links
 
-- [Clients & coding agents guide](https://github.com/tashfeenahmed/freellmapi/blob/main/docs/en/clients/01-agent-clients.md)
-- [Issue tracker](https://github.com/tashfeenahmed/freellmapi/issues)
+- [Clients & coding agents guide](https://github.com/jctog/free-llm-api/blob/main/docs/en/clients/01-agent-clients.md)
+- [Issue tracker](https://github.com/jctog/free-llm-api/issues)
 
 MIT © Tashfeen Ahmed
