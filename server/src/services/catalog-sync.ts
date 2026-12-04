@@ -39,13 +39,18 @@ const MEDIA_MODALITIES = new Set(['image', 'audio']);
  * app version added via migrations.
  */
 
-const DEFAULT_BASE_URL = 'https://api.freellmapi.co';
+// LibreRoute catalog service (catalog/worker). Empty until it is deployed:
+// with no URL the router simply keeps the catalog bundled in its migrations
+// and never calls out. Set it here once the Worker is live (or per install
+// with CATALOG_BASE_URL), e.g. 'https://libreroute-catalog.<you>.workers.dev'.
+export const DEFAULT_BASE_URL = '';
 
-// The Ed25519 public key the production catalog is signed with. The private
-// half was generated on the catalog host and has never left it. Self-hosters
-// running their own catalog server can override both via env.
+// The Ed25519 public key the LibreRoute catalog is signed with
+// (catalog/keys/catalog-public.pem, made by catalog/scripts/keygen.mjs). The
+// private half stays with the catalog publisher and is never committed.
+// Self-hosters running their own catalog server can override both via env.
 const PINNED_CATALOG_PUBKEY = `-----BEGIN PUBLIC KEY-----
-MCowBQYDK2VwAyEAq9yv4+3EeyMHKsfVYBhkcz1lYgIXSUeHNnN6tNgYX3k=
+MCowBQYDK2VwAyEAluBYIhmG6pPsNYN7ZRR0TIN8kRC32I2ZunuPerlmFgs=
 -----END PUBLIC KEY-----
 `;
 
@@ -70,6 +75,11 @@ export function catalogBaseUrl(): string {
   return (process.env.CATALOG_BASE_URL ?? DEFAULT_BASE_URL).replace(/\/$/, '');
 }
 
+/** False until a catalog service URL is set (DEFAULT_BASE_URL or env). */
+export function catalogServiceConfigured(): boolean {
+  return catalogBaseUrl() !== '';
+}
+
 type FetchLike = (input: string | URL, init?: RequestInit) => Promise<Response>;
 
 let fallbackFetch: FetchLike | null = null;
@@ -78,7 +88,7 @@ let fallbackFetch: FetchLike | null = null;
  * Register a second network stack for calls to the catalog service. The
  * desktop app passes Electron's net.fetch (Chromium: the OS certificate
  * verifier and system proxy, same as a browser). On some Windows PCs Node's
- * fetch could not complete the TLS handshake to api.freellmapi.co, so license
+ * fetch could not complete the TLS handshake to the catalog service, so license
  * activation always showed "HTTP 502" while the same URL opened fine in a
  * browser. Server and Docker installs never set this.
  */
@@ -1056,6 +1066,10 @@ function applyCatalogInner(db: Db, catalog: Catalog): NonNullable<SyncResult['co
  * added or removed, where the tier can change without the version changing.
  */
 export async function syncCatalog(force = false): Promise<SyncResult> {
+  if (!catalogServiceConfigured()) {
+    // No catalog service yet: the bundled catalog is all there is. Not an error.
+    return { ok: true, action: 'up_to_date', detail: 'catalog service not configured' };
+  }
   const db = getDb();
   const key = getSetting(SETTING_LICENSE_KEY);
   const applied = getSetting(SETTING_APPLIED_VERSION);
@@ -1147,6 +1161,7 @@ export interface LicenseActivation {
  * POST /api/premium/key and declarative `license` config.
  */
 export async function validateLicenseKey(key: string, timeoutMs = FETCH_TIMEOUT_MS): Promise<LicenseActivation | null> {
+  if (!catalogServiceConfigured()) return null;
   try {
     const res = await catalogFetch(`${catalogBaseUrl()}/v1/license/activate`, {
       method: 'POST',
@@ -1165,6 +1180,7 @@ export async function validateLicenseKey(key: string, timeoutMs = FETCH_TIMEOUT_
 export async function refreshLicenseStatus(): Promise<LicenseStatus | null> {
   const key = getSetting(SETTING_LICENSE_KEY);
   if (!key) return null;
+  if (!catalogServiceConfigured()) return getCachedLicenseStatus();
   try {
     const res = await catalogFetch(`${catalogBaseUrl()}/v1/license/check`, {
       headers: { Authorization: `Bearer ${key}` },

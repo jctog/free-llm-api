@@ -193,7 +193,7 @@ export default function PremiumPage() {
                   <Input
                     value={keyInput}
                     onChange={(e) => setKeyInput(e.target.value)}
-                    placeholder="fla_XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX"
+                    placeholder="lr_XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX"
                     className="font-mono text-xs"
                     autoComplete="off"
                     aria-invalid={activateAttempted && !keyInput.trim()}
@@ -208,18 +208,23 @@ export default function PremiumPage() {
                 <p className="text-destructive text-xs">{(activate.error as Error).message}</p>
               )}
               <p className="text-xs text-muted-foreground">
-                {t('premium.keyHint')}{' '}
-                <a className="underline hover:text-foreground" href={`${siteUrl}/manage.html`} target="_blank" rel="noopener noreferrer">
-                  {t('premium.recoverKey')}
-                </a>
-                .
+                {t('premium.keyHint')}
+                {siteUrl && (
+                  <>
+                    {' '}
+                    <a className="underline hover:text-foreground" href={`${siteUrl}/manage.html`} target="_blank" rel="noopener noreferrer">
+                      {t('premium.recoverKey')}
+                    </a>
+                    .
+                  </>
+                )}
               </p>
             </div>
           )}
         </section>
 
-        {/* Upsell, only when not licensed */}
-        {!licensed && (
+        {/* Upsell, only when not licensed and a sales site is configured */}
+        {!licensed && siteUrl && (
           <section>
             <div className="rounded-3xl border bg-card p-5 flex flex-wrap items-center justify-between gap-4">
               <div className="flex items-start gap-3">

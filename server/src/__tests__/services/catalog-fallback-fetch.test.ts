@@ -1,5 +1,5 @@
-import { describe, it, expect, afterEach, vi } from 'vitest';
-import { catalogFetch, setCatalogFallbackFetch, validateLicenseKey } from '../../services/catalog-sync.js';
+import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
+import { catalogFetch, setCatalogFallbackFetch, syncCatalog, validateLicenseKey } from '../../services/catalog-sync.js';
 
 // Node's fetch failing the TLS handshake surfaces as TypeError('fetch failed')
 // with the real reason on .cause - what Windows desktop users hit.
@@ -15,8 +15,15 @@ function json(body: unknown, status = 200): Response {
   return new Response(JSON.stringify(body), { status, headers: { 'Content-Type': 'application/json' } });
 }
 
+// LibreRoute ships with no catalog service URL (sync off until one is
+// deployed); these tests exercise the network path, so give them one.
+beforeEach(() => {
+  vi.stubEnv('CATALOG_BASE_URL', 'https://catalog.test');
+});
+
 afterEach(() => {
   setCatalogFallbackFetch(null);
+  vi.unstubAllEnvs();
   vi.unstubAllGlobals();
   vi.restoreAllMocks();
 });
@@ -81,5 +88,17 @@ describe('validateLicenseKey', () => {
 
     await expect(validateLicenseKey('fla_TESTKEY')).resolves.toBeNull();
     expect(warn.mock.calls.some(c => String(c[0]).includes('license activation unreachable: net::ERR_CONNECTION_REFUSED'))).toBe(true);
+  });
+});
+
+describe('no catalog service configured', () => {
+  it('never touches the network: license checks report unreachable and sync is a no-op', async () => {
+    vi.stubEnv('CATALOG_BASE_URL', '');
+    const nodeFetch = vi.fn(async () => json({ ok: true }));
+    vi.stubGlobal('fetch', nodeFetch);
+    expect(await validateLicenseKey('lr_ABCDEFGHJKMNPQRSTVWXYZ0123')).toBeNull();
+    const sync = await syncCatalog(true);
+    expect(sync).toMatchObject({ ok: true, action: 'up_to_date', detail: 'catalog service not configured' });
+    expect(nodeFetch).not.toHaveBeenCalled();
   });
 });

@@ -349,9 +349,14 @@ describe('declarative config license', () => {
 
   beforeEach(() => {
     getDb().prepare("DELETE FROM settings WHERE key IN ('premium_license_key', 'premium_license_status')").run();
+    // The shipped default has no catalog service; these tests mock one.
+    vi.stubEnv('CATALOG_BASE_URL', 'https://catalog.test');
   });
 
-  afterEach(() => vi.restoreAllMocks());
+  afterEach(() => {
+    vi.unstubAllEnvs();
+    vi.restoreAllMocks();
+  });
 
   it('validates and stores a configured license key, then kicks a live sync', async () => {
     const fetchMock = mockLicenseService();

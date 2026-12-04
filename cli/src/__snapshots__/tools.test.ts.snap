@@ -70,7 +70,7 @@ exports[`tool generators > setup-claude has stable golden output 1`] = `
   ],
   "notes": [
     "Claude Code will read this configuration automatically.",
-    "For zero-persistence credentials, prefer: freellmapi launch",
+    "For zero-persistence credentials, prefer: libreroute launch",
   ],
 }
 `;
@@ -125,7 +125,7 @@ model_auto_compact_token_limit = 117964
 tool_output_token_limit = 20000
 
 [model_providers.freellmapi]
-name = "FreeLLMAPI"
+name = "LibreRoute"
 base_url = "http://localhost:3000/v1"
 wire_api = "responses"
 env_key = "FREELLMAPI_API_KEY"
@@ -151,7 +151,7 @@ exports[`tool generators > setup-codex with a named profile has stable golden ou
     {
       "content": "# freellmapi:start
 [model_providers.freellmapi]
-name = "FreeLLMAPI"
+name = "LibreRoute"
 base_url = "http://localhost:3000/v1"
 wire_api = "responses"
 env_key = "FREELLMAPI_API_KEY"
@@ -181,11 +181,11 @@ exports[`tool generators > setup-continue has stable golden output 1`] = `
   "files": [
     {
       "content": "# freellmapi:start
-name: FreeLLMAPI
+name: LibreRoute
 version: 1.0.0
 schema: v1
 models:
-  - name: FreeLLMAPI
+  - name: LibreRoute
     provider: openai
     model: "fast-coder"
     apiBase: "http://localhost:3000/v1"
@@ -262,7 +262,7 @@ exports[`tool generators > setup-crush has stable golden output 1`] = `
                 "supports_attachments": false,
               },
             ],
-            "name": "FreeLLMAPI",
+            "name": "LibreRoute",
             "type": "openai-compat",
           },
         },
@@ -307,7 +307,7 @@ exports[`tool generators > setup-dsh has stable golden output 1`] = `
               "api": "openai-completions",
               "apiKeyEnv": "FREELLMAPI_API_KEY",
               "baseURL": "http://localhost:3000/v1",
-              "displayName": "FreeLLMAPI",
+              "displayName": "LibreRoute",
               "models": [
                 {
                   "contextWindow": 131072,
@@ -365,8 +365,8 @@ exports[`tool generators > setup-goose has stable golden output 1`] = `
       "value": {
         "api_key_env": "FREELLMAPI_API_KEY",
         "base_url": "http://localhost:3000/v1",
-        "description": "FreeLLMAPI OpenAI-compatible gateway",
-        "display_name": "FreeLLMAPI",
+        "description": "LibreRoute OpenAI-compatible gateway",
+        "display_name": "LibreRoute",
         "dynamic_models": false,
         "engine": "openai",
         "models": [
@@ -511,7 +511,7 @@ exports[`tool generators > setup-mimo has stable golden output 1`] = `
                 "name": "Reasoning Model",
               },
             },
-            "name": "FreeLLMAPI",
+            "name": "LibreRoute",
             "npm": "@ai-sdk/openai-compatible",
             "options": {
               "apiKey": "{env:FREELLMAPI_API_KEY}",
@@ -637,7 +637,7 @@ exports[`tool generators > setup-opencode has stable golden output 1`] = `
                 "name": "Reasoning Model",
               },
             },
-            "name": "FreeLLMAPI",
+            "name": "LibreRoute",
             "npm": "@ai-sdk/openai-compatible",
             "options": {
               "apiKey": "{env:FREELLMAPI_API_KEY}",
@@ -705,7 +705,7 @@ exports[`tool generators > setup-pi has stable golden output 1`] = `
                 "reasoning": false,
               },
             ],
-            "name": "FreeLLMAPI",
+            "name": "LibreRoute",
           },
         },
       },
@@ -792,7 +792,7 @@ exports[`tool generators > setup-reasonix has stable golden output 1`] = `
 
 [[providers]]
 name = "freellmapi"
-display_name = "FreeLLMAPI"
+display_name = "LibreRoute"
 kind = "openai"
 base_url = "http://localhost:3000/v1"
 models = ["fast-coder", "reasoning-model"]
@@ -986,7 +986,7 @@ exports[`tool generators > setup-zcode has stable golden output 1`] = `
                 },
                 "enabled": true,
                 "providerId": "freellmapi",
-                "providerName": "FreeLLMAPI",
+                "providerName": "LibreRoute",
                 "templateId": null,
               },
             ],
