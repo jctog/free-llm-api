@@ -1,0 +1,29 @@
+# Pour un serveur : Ollama et l'assistant ensemble, sans internet une fois les modèles téléchargés.
+services:
+  ollama:
+    image: ollama/ollama
+    restart: unless-stopped
+    volumes:
+      - ollama:/root/.ollama   # les modèles téléchargés restent ici
+    # Pas de "ports" : Ollama n'est pas exposé à internet.
+
+  assistant:
+    build: .
+    restart: unless-stopped
+    depends_on:
+      - ollama
+    ports:
+      - "3000:3000"
+    environment:
+      API_URL: http://ollama:11434/v1
+      MODELE: qwen3.5:4b
+      MODELE_EMBED: qwen3-embedding:0.6b
+      DOSSIER_DOCUMENTS: /app/documents
+      FICHIER_INDEX: /app/donnees/index.json
+      MOT_DE_PASSE: ${MOT_DE_PASSE:-}
+    volumes:
+      - ./documents:/app/documents
+      - ./donnees:/app/donnees
+
+volumes:
+  ollama:
