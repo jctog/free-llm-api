@@ -71,6 +71,10 @@ npx libreroute setup-claude --url http://localhost:3001 --api-key <votre-cle>
 
 (La clé unifiée garde son préfixe historique `freellmapi-` : ce n'est qu'un identifiant.)
 
+**Hors ligne et gratuit :** [examples/assistant-local](examples/assistant-local/README.md) est un
+assistant qui tourne entièrement sur votre PC avec un modèle ouvert (Ollama), cherche dans vos
+documents et se déploie sur un serveur avec Docker. Il peut aussi passer par LibreRoute.
+
 ## Le catalogue : gratuit et Premium
 
 Les offres gratuites changent chaque semaine : nouveaux modèles, modèles retirés, quotas

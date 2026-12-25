@@ -1,0 +1,13 @@
+{
+  "name": "libreroute-assistant-local",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Assistant hors ligne : modèle local (Ollama) ou LibreRoute, avec recherche dans tes documents",
+  "engines": { "node": ">=20.18" },
+  "scripts": {
+    "indexer": "node indexer.mjs",
+    "start": "node serveur.mjs",
+    "test": "node test/test.mjs"
+  }
+}

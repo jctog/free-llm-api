@@ -73,6 +73,10 @@ npx libreroute setup-claude --url http://localhost:3001 --api-key <your-key>
 
 (The unified key keeps its historical `freellmapi-` prefix; it is only an identifier.)
 
+**Offline and free:** [examples/assistant-local](examples/assistant-local/README.md) is an
+assistant that runs entirely on your PC with an open model (Ollama), searches your own
+documents and deploys to a server with Docker. It can also go through LibreRoute.
+
 ## Features
 
 - **Every OpenAI-style endpoint**: chat, responses (Codex), completions, embeddings, images,
